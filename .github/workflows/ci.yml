@@ -1,0 +1,32 @@
+name: DevOps Config & API Syntax Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    name: Verify Compose Config & Server Syntax
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Check required files exist
+        run: |
+          for file in Dockerfile compose.yaml package.json src/server.js README.md; do
+            test -s "$file" || (echo "Missing or empty $file" && exit 1)
+          done
+
+      - name: Validate server JavaScript syntax
+        run: node --check src/server.js
+
+      - name: Validate Docker Compose configuration
+        run: docker compose -f compose.yaml config -q

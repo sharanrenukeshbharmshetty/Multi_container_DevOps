@@ -28,7 +28,7 @@ The architecture relies on two connected containers running in an isolated Docke
 1. Clone this repository.
 2. Navigate to the project directory:
    ```bash
-   cd todo-app
+   cd Multi_container_DevOps
    ```
 3. Build and start the infrastructure:
    ```bash

@@ -3,7 +3,7 @@
 This file contains all the step-by-step commands to run and test your Node.js + MongoDB multi-container project.
 
 ## 1. Start the Project
-Open your Docker terminal in the `todo-app` folder and run:
+Open your Docker terminal in the `Multi_container_DevOps` folder and run:
 ```bash
 docker compose up --build
 ```
