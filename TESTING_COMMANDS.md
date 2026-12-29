@@ -14,6 +14,11 @@ docker compose up --build
 ## 2. Test the API Endpoints
 Open a **new** standard **Windows PowerShell** window. Copy and paste the commands below into that new window.
 
+### Health Check (GET)
+```powershell
+Invoke-RestMethod -Uri "http://localhost:3000/health" -Method GET
+```
+
 ### Create a new Todo (POST)
 ```powershell
 Invoke-RestMethod -Uri "http://localhost:3000/todos" -Method POST -Headers @{"Content-Type"="application/json"} -Body '{"title": "Check the project"}'
@@ -40,5 +45,7 @@ Invoke-RestMethod -Uri "http://localhost:3000/todos/<your_id>" -Method DELETE
 ---
 
 ## 3. Shutting Down
-When you are finished testing, go back to your first Docker terminal (where the server is running) and press:
-**`CTRL + C`**
+When you are finished testing, go back to your first Docker terminal (where the server is running) and press **`CTRL + C`**, or stop and clean up containers with:
+```bash
+docker compose down
+```
