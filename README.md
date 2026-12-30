@@ -47,5 +47,17 @@ The architecture relies on two connected containers running in an isolated Docke
 | **DELETE**| `/todos/:id` | Delete a Todo | URL Param: `id` |
 | **GET** | `/health` | API health check | None |
 
+## 📂 Project Structure
+
+```text
+├── src/
+│   └── server.js              # Express REST API & Mongoose Todo model
+├── Dockerfile                 # Node.js 20 Alpine container build
+├── compose.yaml               # Multi-container app + MongoDB orchestration
+├── package.json               # Express & Mongoose dependencies
+├── TESTING_COMMANDS.md        # Step-by-step PowerShell API test commands
+└── .github/workflows/ci.yml   # Read-only syntax & Compose config check
+```
+
 ## 🛠️ Testing the API
 Detailed, step-by-step PowerShell commands for testing all endpoints are provided in the [TESTING_COMMANDS.md](TESTING_COMMANDS.md) file.
