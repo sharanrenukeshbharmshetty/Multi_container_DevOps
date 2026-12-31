@@ -30,6 +30,12 @@ Invoke-RestMethod -Uri "http://localhost:3000/todos" -Method POST -Headers @{"Co
 Invoke-RestMethod -Uri "http://localhost:3000/todos" -Method GET
 ```
 
+### Read a Single Todo (GET by ID)
+Replace `<your_id>` with the ID you copied from the POST command:
+```powershell
+Invoke-RestMethod -Uri "http://localhost:3000/todos/<your_id>" -Method GET
+```
+
 ### Update a Todo (PUT)
 Replace `<your_id>` with the ID you copied from the POST command:
 ```powershell
