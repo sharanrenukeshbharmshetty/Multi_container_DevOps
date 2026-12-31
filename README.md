@@ -14,6 +14,22 @@ The architecture relies on two connected containers running in an isolated Docke
 1. **API Service (`app`)**: A Node.js container exposing a RESTful Express server on Port 3000.
 2. **Database Service (`mongodb`)**: A MongoDB container exposing Port 27017, utilizing a persistent Docker volume (`mongo-data`) to prevent data loss across container restarts.
 
+## ⚙️ How It Works
+
+```mermaid
+flowchart LR
+    U[Client<br/>curl / Postman] -- "HTTP :3000" --> A[app container<br/>Node.js + Express]
+    A -- "mongodb:27017" --> D[mongodb container<br/>MongoDB]
+    D --> V[(mongo-data volume)]
+```
+
+1. **Build:** `docker compose up --build` builds the API image from the `Dockerfile` (Node.js 20 Alpine) and pulls the official MongoDB image.
+2. **Start:** Compose creates the `todo-network` bridge network and the `mongo-data` volume, starts the `mongodb` container, then starts the `app` container.
+3. **Connect:** The API reads `MONGO_URI` and reaches the database using the service name `mongodb` as its hostname. Docker's built-in DNS resolves that name.
+4. **Handle requests:** A client calls an endpoint such as `POST /todos`. Express checks the input, Mongoose reads or writes the todo in MongoDB, and the API replies with JSON (a successful delete returns `204` with no body).
+5. **Keep the data:** Todos are stored in the `mongo-data` volume, so they are still there after `docker compose down` and a restart. Running `docker compose down -v` deletes them.
+6. **Recover:** Both services use `restart: unless-stopped`, so Docker restarts a container if it crashes.
+
 ## ✨ Features
 - **Full CRUD Operations**: Create, Read, Update, and Delete Todos.
 - **Persistent Storage**: Data survives container teardowns via Docker Volumes.
